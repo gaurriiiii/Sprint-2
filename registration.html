@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Student Registration</title>
+
+<style>
+
+body {
+    font-family: Arial;
+    background-color: #f2f2f2;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    width: 350px;
+    margin: 80px auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+#status {
+    margin-top: 15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Registration Form</h2>
+
+<form id="registrationForm">
+
+<input type="text"
+       id="name"
+       placeholder="Enter your name">
+
+<input type="text"
+       id="email"
+       placeholder="Enter your email">
+
+<textarea id="message"
+          placeholder="Enter your message"></textarea>
+
+<br>
+
+<button type="submit" id="submitBtn">
+Submit
+</button>
+
+<button type="button" id="resetBtn">
+Reset
+</button>
+
+</form>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+
+let form = document.getElementById("registrationForm");
+
+let status = document.getElementById("status");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+
+    let email = document.getElementById("email").value.trim();
+
+    let message = document.getElementById("message").value.trim();
+
+    if (name === "") {
+        status.innerText = "Please enter your name";
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.innerText = "Please enter a valid email";
+        return;
+    }
+
+    if (message === "") {
+        status.innerText = "Please enter a message";
+        return;
+    }
+
+    status.innerText = "Registration successful!";
+
+});
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+
+    form.reset();
+
+    status.innerText = "";
+
+});
+
+</script>
+
+</body>
+</html>
